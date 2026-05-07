@@ -144,8 +144,10 @@ Varables
 {% endif %}
 
 {% set formName = formName|replace({'_': ''})|default('mauticform') %}
-{% set turnstileElementId = 'cf_turnstile_' ~ formName %}
-{% set captchaProviderElementId = 'provider_' ~ formName %}
+
+{% set randomSuffix = random(constant('PHP_INT_MAX')) %}
+{% set turnstileElementId = 'cf_turnstile_' ~ randomSuffix %}
+{% set captchaProviderElementId = 'provider_' ~ randomSuffix %}
 
 {% block turnstile %}
     {% set siteKey = field.customParameters.site_key|default(null) %}
