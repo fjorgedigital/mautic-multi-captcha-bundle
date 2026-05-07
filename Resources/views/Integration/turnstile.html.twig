@@ -144,6 +144,8 @@ Varables
 {% endif %}
 
 {% set formName = formName|replace({'_': ''})|default('mauticform') %}
+{% set turnstileElementId = 'cf_turnstile_' ~ formName %}
+{% set captchaProviderElementId = 'provider_' ~ formName %}
 
 {% block turnstile %}
     {% set siteKey = field.customParameters.site_key|default(null) %}
@@ -162,7 +164,7 @@ Varables
     {% else %}
         <script type="text/javascript">
             function onloadTurnstileCallback() {
-                turnstile.render(document.getElementById("cf_turnstile"), {
+                turnstile.render(document.getElementById("{{ turnstileElementId }}"), {
                     "sitekey": "{{ siteKey }}",
                     "size": "{{ field.properties.size }}",
                     "theme": "{{ field.properties.theme }}",
@@ -183,7 +185,7 @@ Varables
 
                     checkbox.disabled = true;
 
-                    const captchaProviderElement = document.getElementById("provider");
+                    const captchaProviderElement = document.getElementById("{{ captchaProviderElementId }}");
 
                     if(!captchaProviderElement)
                         return;
@@ -211,7 +213,7 @@ Varables
                 </label>
             </div>
 
-            <div id="provider"></div>
+            <div id="{{ captchaProviderElementId }}"></div>
         {% else %}
             <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onloadTurnstileCallback"></script>
         {% endif %}
@@ -221,7 +223,7 @@ Varables
                 <span class="mauticform-errormsg" style="display: none;"></span>
             </div>
 
-            <div id="cf_turnstile"
+            <div id="{{ turnstileElementId }}"
                  style="display:block;flex-flow:row">
             </div>
         </div>
